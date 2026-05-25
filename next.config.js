@@ -2,7 +2,20 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: [],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "wedev-api.sky.pro",
+      },
+    ],
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/api/fitness/:path*",
+        destination: "https://wedev-api.sky.pro/api/fitness/:path*",
+      },
+    ];
   },
 };
 
